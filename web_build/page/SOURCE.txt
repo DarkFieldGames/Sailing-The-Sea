@@ -1,0 +1,17 @@
+Sailing the Sea: original Dark Field Games JavaScript/PixiJS project.
+Revision: 2f55538ee173fb7845ec1dacd0a50df36080b1b0
+Public project: https://github.com/DarkFieldGames/Sailing-The-Sea
+
+The original game logic in js/ and art in assets/ are unmodified. original/
+contains the original entry page and desktop packaging metadata. The browser
+entry page uses a vendored PixiJS 4.0.0, retains the 1280x720 game coordinate
+system, and scales the canvas to the viewport. browser.js releases held keys
+when focus leaves the game and reports runtime failures to the website player.
+
+PixiJS 4.0.0 is MIT licensed; see vendor/PIXI-LICENSE.txt.
+No game-level license was present in the recovered source tree. Do not treat
+the PixiJS license as a license for the original game code or artwork.
+
+The adapter also allows Tab/browser shortcuts to bypass the original desktop
+helper's blanket key cancellation, announces runtime readiness, and displays a
+Retry panel on standalone load failures. The original JS rules remain unchanged.

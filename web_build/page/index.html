@@ -1,0 +1,86 @@
+<html>
+  <head>
+    <meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sailing The Sea</title>
+  </head>
+  <link rel="stylesheet" href="/assets/game-loading.css"><script src="/assets/game-loading.js"></script><script src="./vendor/pixi-4.0.0.min.js"></script> <!-- loads the pixi.js context into the view -->
+  <script src="./js/example.js"></script>
+  <script src="./js/generator.js"></script>
+  <script src="./browser.js"></script>
+  <link rel="stylesheet" type="text/css" href="./game.css">
+  <body onload="init()" style="background-color: #3333ff;">
+  <div align="center">
+    <canvas id="game-canvas" width="1280" height="720", style="background-color: #3333ff; background: assets/sea.png;"></canvas>
+  </div>
+  <script>
+	function init(){
+
+		var Container = PIXI.Container;
+		//autoDetectRenderer = PIXI.autoDetectRenderer,
+		var renderer = new PIXI.CanvasRenderer(1280, 720, {view:document.getElementById("game-canvas"), backgroundColor:0xffffff});
+		//renderer.backgroundColor = 0x3333ff;
+		renderer.backgroundColor = 0x000000; 
+		renderer.autoResize = true;
+		renderer.resize(1280, 720);
+		renderer.view.style.position = "absolute";
+		renderer.view.style.display = "block";
+
+		var texture = PIXI.Texture.fromImage("assets/sea.png");
+		var sea = new PIXI.TilingSprite(texture, 19200,10800);
+		sea.position.x = -19200.0 / 2.0
+		sea.position.y = -10800.0 / 2.0
+
+    		loader = PIXI.loader;
+  		resources = PIXI.loader.resources;
+    		Sprite = PIXI.Sprite;
+		var stage = new PIXI.Container();
+		//stage.addChild(sea);
+		window.stage = stage;
+		var world = new PIXI.Container();
+		world.addChild(sea);
+		window.stage.addChild(world);
+		window.world = world;
+		var ship = new PIXI.Container();
+		window.ship = ship;
+		window.loader = loader;
+		window.resources = resources;
+		window.Sprite = Sprite;
+		// todo, get this compatible with WebGL
+		
+		window.renderer = renderer;
+		window.renderer.resize(1280, 720);
+		window.renderer.render(window.stage);
+
+	
+        load_dude();
+
+		//Capture the keyboard arrow keys
+
+/*		window.left = left;
+		window.right = right;
+		window.up = up;
+		window.down = down;
+	
+		window.left.press = movedude("left");
+		window.left.release = releasedude("left");	
+		window.right.press = movedude("right");
+		window.right.release = releasedude("right");	
+		window.up.press = movedude("up");
+		window.up.release = releasedude("up");	
+		window.down.press = movedude("down");
+		window.down.release = releasedude("down"); */	
+
+
+	}
+
+  </script>
+  <section id="game-error" role="alert" hidden>
+<p>Sailing the Sea could not load. Check your connection, then try again.</p>
+<button type="button" onclick="location.reload()">Retry</button>
+</section>
+<link rel="stylesheet" href="/assets/touch-pad.css">
+<script type="module" src="/assets/touch-pad.js"></script>
+</body>
+
+</html>
